@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Keuangan Sekolah - SDN 1 BODAG</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf8f4;
+            color: #1e293b;
+        }
+
+        .bg-celengan-pattern {
+            background-color: #fdf8f4;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.055'%3E%3Cpath d='M75 52c0-11.046-10.297-20-23-20-6.25 0-11.91 2.17-16.05 5.69C33.5 36.6 30 35 27 35c-1.5 0-2.5 1-2 2.5.4 1.2 1.5 3.1 2.5 4.5C25.3 44.8 24 48.2 24 52c0 6.5 3.8 12.2 9.5 15.6V73c0 1.657 1.343 3 3 3h4c1.657 0 3-1.343 3-3v-3.2c2.6.8 5.4 1.2 8.5 1.2 3.1 0 5.9-.4 8.5-1.2V73c0 1.657 1.343 3 3 3h4c1.657 0 3-1.343 3-3v-5.4c3.5-2.1 6.2-5.1 7.6-8.6H81c1.657 0 3-1.343 3-3v-4c0-1.657-1.343-3-3-3h-6zm-23-14c2.5 0 4.8.4 6.8 1.1-.8 1.2-2.8 1.9-6.8 1.9s-6-.7-6.8-1.9c2-.7 4.3-1.1 6.8-1.1zm-16 10c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2z'/%3E%3Ccircle cx='95' cy='25' r='5'/%3E%3Ccircle cx='20' cy='95' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-celengan-pattern min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Watermark Celengan Besar Dekoratif di Sudut Kanan Bawah -->
+    <div class="fixed bottom-4 right-4 pointer-events-none opacity-[0.06] z-0 no-print hidden md:block">
+        <svg width="260" height="260" viewBox="0 0 24 24" fill="#b45309" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 10c0-3.87-3.58-7-8-7-2.2 0-4.19.77-5.64 2.02C4.5 4.6 3.3 4 2.3 4c-.6 0-1 .4-.8 1 .15.45.55 1.15.95 1.7C1.55 7.75 1 9 1 10.5c0 2.3 1.35 4.3 3.4 5.5V18c0 .55.45 1 1 1h1.5c.55 0 1-.45 1-1v-1.1c.95.3 2 .45 3.1.45s2.15-.15 3.1-.45V18c0 .55.45 1 1 1h1.5c.55 0 1-.45 1-1v-1.9c1.25-.75 2.2-1.8 2.7-3.1H21c.55 0 1-.45 1-1v-1.5c0-.55-.45-1-1-1h-2zm-8-5c1.2 0 2.3.25 3.2.65-.4.5-1.35.85-3.2.85s-2.8-.35-3.2-.85C8.7 5.25 9.8 5 11 5zM6.5 9.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+        </svg>
+    </div>
+
+    <!-- Header Sekolah -->
+    <header class="bg-gradient-to-r from-amber-700 via-amber-600 to-orange-600 text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white/20 backdrop-blur-sm p-3 rounded-2xl border border-white/30 shadow-inner shrink-0">
+                        <svg class="w-8 h-8 text-amber-100" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 10c0-3.87-3.58-7-8-7-2.2 0-4.19.77-5.64 2.02C4.5 4.6 3.3 4 2.3 4c-.6 0-1 .4-.8 1 .15.45.55 1.15.95 1.7C1.55 7.75 1 9 1 10.5c0 2.3 1.35 4.3 3.4 5.5V18c0 .55.45 1 1 1h1.5c.55 0 1-.45 1-1v-1.1c.95.3 2 .45 3.1.45s2.15-.15 3.1-.45V18c0 .55.45 1 1 1h1.5c.55 0 1-.45 1-1v-1.9c1.25-.75 2.2-1.8 2.7-3.1H21c.55 0 1-.45 1-1v-1.5c0-.55-.45-1-1-1h-2zm-8-5c1.2 0 2.3.25 3.2.65-.4.5-1.35.85-3.2.85s-2.8-.35-3.2-.85C8.7 5.25 9.8 5 11 5zM6.5 9.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+                            Aplikasi Keuangan Sekolah
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-amber-100 text-xs sm:text-sm mt-0.5">
+                            <span class="font-bold text-white">SDN 1 BODAG</span>
+                            <span class="hidden sm:inline">•</span>
+                            <span>Dusun Doyo, Desa Bodag, Kec. Ngadirojo - Pacitan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi & Status Google Drive -->
+                <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+                    <div id="syncStatus" class="inline-flex items-center gap-1.5 bg-white/15 text-white text-xs font-medium px-3 py-2.5 rounded-xl border border-white/20">
+                        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                        <span id="syncText">Menghubungkan Drive...</span>
+                    </div>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 active:scale-95 text-white font-medium text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/25 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>Cetak Laporan</span>
+                    </button>
+                    <button onclick="openResetModal()" class="inline-flex items-center gap-2 bg-rose-500/80 hover:bg-rose-600 active:scale-95 text-white font-medium text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-rose-400/40 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Reset Data</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kop Surat Khusus Print -->
+    <div class="hidden print-only mb-6 border-b-2 border-slate-800 pb-4 text-center">
+        <h1 class="text-2xl font-bold uppercase tracking-wide">Laporan Keuangan Sekolah</h1>
+        <h2 class="text-xl font-bold text-slate-800 mt-1">SDN 1 BODAG</h2>
+        <p class="text-sm text-slate-600">Dusun Doyo, Desa Bodag, Kec. Ngadirojo - Pacitan</p>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10 space-y-6">
+
+        <!-- Dashboard Ringkasan Keseluruhan -->
+        <section aria-label="Ringkasan Keuangan Keseluruhan" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-sm border border-emerald-100 print-shadow-none flex items-center justify-between">
+                <div>
+                    <p id="summaryPemasukanLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Total Pemasukan (8 Pos)</p>
+                    <p id="grandTotalPemasukan" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Rp 0</p>
+                </div>
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl no-print">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-sm border border-rose-100 print-shadow-none flex items-center justify-between">
+                <div>
+                    <p id="summaryPengeluaranLabel" class="text-xs font-semibold uppercase tracking-wider text-rose-600">Total Pengeluaran (8 Pos)</p>
+                    <p id="grandTotalPengeluaran" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Rp 0</p>
+                </div>
+                <div class="bg-rose-50 text-rose-600 p-3 rounded-xl no-print">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5 shadow-sm border border-amber-200 print-shadow-none flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Total Saldo Akhir Sekolah</p>
+                    <p id="grandTotalSaldo" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-1">Rp 0</p>
+                </div>
+                <div class="bg-amber-200/60 text-amber-800 p-3 rounded-xl no-print">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigasi Pos/Kategori Dana -->
+        <section aria-label="Pilih Kategori Dana" class="no-print">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Pilih Pos / Kategori Dana</h2>
+                <span class="text-xs text-slate-500 hidden sm:inline">Klik kategori untuk melihat rincian per bulan</span>
+            </div>
+            <div id="categoryTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </section>
+
+        <!-- Area Kerja: Form Input & Tabel Bulanan -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Form Input / Edit Transaksi Bulanan -->
+            <section class="lg:col-span-4 bg-white/95 backdrop-blur-sm rounded-2xl p-5 sm:p-6 shadow-sm border border-amber-100 no-print">
+                <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
+                    <div class="bg-amber-100 text-amber-700 p-2 rounded-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base">Input / Edit Data Bulan</h3>
+                        <p class="text-xs text-slate-500">Dilindungi sandi pengaman sekolah</p>
+                    </div>
+                </div>
+
+                <form id="financeForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="inputCategory" class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori Dana</label>
+                        <select id="inputCategory" onchange="syncCategoryFromForm()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200 transition-all"></select>
+                    </div>
+
+                    <div>
+                        <label for="inputMonth" class="block text-xs font-semibold text-slate-700 mb-1.5">Bulan</label>
+                        <select id="inputMonth" onchange="loadMonthIntoForm()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200 transition-all"></select>
+                    </div>
+
+                    <div>
+                        <label for="inputPemasukan" class="block text-xs font-semibold text-emerald-700 mb-1.5">Nominal Pemasukan (Rp)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                            <input type="number" id="inputPemasukan" min="0" step="100" placeholder="0" required class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inputPengeluaran" class="block text-xs font-semibold text-rose-700 mb-1.5">Nominal Pengeluaran (Rp)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                            <input type="number" id="inputPengeluaran" min="0" step="100" placeholder="0" required class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-200 transition-all">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md shadow-amber-600/20 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span>Simpan Data Bulan Ini</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tabel Rincian Bulanan -->
+            <section class="lg:col-span-8 bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm border border-amber-100 print-shadow-none overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-amber-50/70 to-transparent">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Rincian Laporan Bulanan</span>
+                        <h3 id="activeCategoryTitle" class="text-xl font-extrabold text-slate-800 mt-0.5">Dansos</h3>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-amber-200/80 shadow-xs">
+                        <span class="text-xs text-slate-500 font-medium">Saldo Kategori:</span>
+                        <span id="activeCategorySaldo" class="text-base font-extrabold text-amber-700">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/80 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-bold">Bulan</th>
+                                <th class="py-3.5 px-4 font-bold text-right text-emerald-700">Pemasukan</th>
+                                <th class="py-3.5 px-4 font-bold text-right text-rose-700">Pengeluaran</th>
+                                <th class="py-3.5 px-4 font-bold text-right text-amber-800">Saldo Akhir</th>
+                                <th class="py-3.5 px-4 font-bold text-center no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        <tfoot id="monthlyTableFoot" class="bg-amber-50/70 border-t-2 border-amber-200 font-bold text-sm"></tfoot>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-5 text-center text-xs text-slate-500 border-t border-amber-200/50 bg-white/60 backdrop-blur-xs no-print relative z-10">
+        <p class="font-semibold text-slate-700">Aplikasi Keuangan Sekolah • SDN 1 BODAG</p>
+        <p class="mt-0.5">Dusun Doyo, Desa Bodag, Kec. Ngadirojo - Pacitan</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="toastMessage">Data berhasil disimpan!</span>
+    </div>
+
+    <!-- Modal Sandi Pengaman (Untuk Simpan & Reset) -->
+    <div id="passwordModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200 z-50 no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200" id="passwordModalContent">
+            <div class="flex items-center gap-3 text-amber-700 mb-3">
+                <div class="bg-amber-100 p-2.5 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="passwordModalTitle" class="text-lg font-bold text-slate-800">Masukkan Sandi Pengaman</h3>
+                    <p id="passwordModalDesc" class="text-xs text-slate-500">Verifikasi diperlukan untuk menyimpan ke Drive</p>
+                </div>
+            </div>
+
+            <form onsubmit="submitPasswordModal(event)" class="space-y-4 mt-4">
+                <div>
+                    <input type="password" id="modalPasswordInput" placeholder="Ketik sandi pengaman..." required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200 transition-all">
+                </div>
+                <div class="flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" id="passwordModalConfirmBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition-colors cursor-pointer">
+                        Konfirmasi & Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+        const GAS_WEB_APP_URL =
+'https://script.google.com/macros/s/AKfycbzyViBkSheYf8Lg5HwYM9OS05-Qm_Ggp438S5hWLwhakA4mJ6CPDkPa3YUhGDx-xuYMmA/exec';
+
+        const CATEGORIES = [
+            { id: 'dansos', name: 'Dansos', icon: '🤝' },
+            { id: 'tpg', name: 'Dana TPG', icon: '🎓' },
+            { id: 'infaq', name: 'Dana Infaq', icon: '🕌' },
+            { id: 'punishment', name: 'Dana Punishment', icon: '⚖️' },
+            { id: 'ekskul', name: 'Dana Ekstrakurikuler', icon: '⚽' },
+            { id: 'tabungan', name: 'Tabungan Siswa', icon: '🐷' },
+            { id: 'bosp', name: 'Dana BOSP', icon: '🏫' },
+            { id: 'lainnya', name: 'Dana Lainnya', icon: '📦' }
+        ];
+
+        const MONTHS = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        const STORAGE_KEY = 'sdn1bodag_keuangan_v1';
+        let financeData = {};
+        let activeCategoryId = CATEGORIES[0].id;
+        let pendingAction = null; // Menyimpan aksi yang menunggu sandi ('save' atau 'reset')
+
+        function getDefaultData() {
+            const data = {};
+            CATEGORIES.forEach(cat => {
+                data[cat.id] = MONTHS.map(() => ({ pemasukan: 0, pengeluaran: 0 }));
+            });
+            return data;
+        }
+
+        function normalizeData(raw) {
+            const defaults = getDefaultData();
+            const normalized = {};
+            CATEGORIES.forEach(cat => {
+                const rows = (raw && Array.isArray(raw[cat.id])) ? raw[cat.id] : defaults[cat.id];
+                normalized[cat.id] = MONTHS.map((_, idx) => ({
+                    pemasukan: Number(rows[idx]?.pemasukan) || 0,
+                    pengeluaran: Number(rows[idx]?.pengeluaran) || 0
+                }));
+            });
+            return normalized;
+        }
+
+        function updateSyncBadge(state, text) {
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncText');
+            if (!dot || !label) return;
+            label.textContent = text;
+            dot.className = 'w-2 h-2 rounded-full ';
+            if (state === 'loading') dot.className += 'bg-amber-300 animate-pulse';
+            else if (state === 'success') dot.className += 'bg-emerald-400';
+            else dot.className += 'bg-rose-400';
+        }
+
+        // Memuat data terbaru dari Google Drive (Mode Baca Tanpa Sandi)
+        async function loadData() {
+            try {
+                const cached = localStorage.getItem(STORAGE_KEY);
+                financeData = cached ? normalizeData(JSON.parse(cached)) : getDefaultData();
+            } catch (e) {
+                financeData = getDefaultData();
+            }
+            refreshUI();
+
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PASTE_ID')) {
+                updateSyncBadge('error', 'URL Drive Belum Diatur');
+                return;
+            }
+
+            updateSyncBadge('loading', 'Memuat dari Drive...');
+            try {
+                const response = await fetch(GAS_WEB_APP_URL);
+                const result = await response.json();
+                if (result.status === 'success') {
+                    if (result.data) {
+                        financeData = normalizeData(result.data);
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(financeData));
+                        loadMonthIntoForm();
+                        refreshUI();
+                    }
+                    updateSyncBadge('success', 'Tersinkron ke Drive');
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (err) {
+                console.error('Gagal memuat dari Drive:', err);
+                updateSyncBadge('error', 'Mode Offline (Lokal)');
+            }
+        }
+
+        // Mengirim data ke Google Drive dengan verifikasi sandi di server
+        async function sendDataToDrive(candidateData, password, successToastMsg) {
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PASTE_ID')) {
+                showToast('URL Google Drive belum diatur.');
+                return false;
+            }
+
+            updateSyncBadge('loading', 'Memverifikasi & Menyimpan...');
+            try {
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        password: password,
+                        data: candidateData
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    financeData = candidateData;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(financeData));
+                    refreshUI();
+                    updateSyncBadge('success', 'Tersimpan di Drive');
+                    showToast(successToastMsg);
+                    return true;
+                } else if (result.status === 'unauthorized') {
+                    updateSyncBadge('error', 'Sandi Salah');
+                    alert('Sandi pengaman salah! Perubahan dibatalkan.');
+                    return false;
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (err) {
+                console.error('Gagal menyimpan ke Drive:', err);
+                updateSyncBadge('error', 'Gagal Sync Drive');
+                showToast('Gagal terhubung ke Google Drive.');
+                return false;
+            }
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function getCategoryTotals(catId) {
+            const rows = financeData[catId] || [];
+            let totalIn = 0;
+            let totalOut = 0;
+            rows.forEach(r => {
+                totalIn += Number(r.pemasukan) || 0;
+                totalOut += Number(r.pengeluaran) || 0;
+            });
+            return { pemasukan: totalIn, pengeluaran: totalOut, saldo: totalIn - totalOut };
+        }
+
+        function renderGrandTotals() {
+            let grandIn = 0;
+            let grandOut = 0;
+            CATEGORIES.forEach(cat => {
+                const t = getCategoryTotals(cat.id);
+                grandIn += t.pemasukan;
+                grandOut += t.pengeluaran;
+            });
+            document.getElementById('summaryPemasukanLabel').textContent = `Total Pemasukan (${CATEGORIES.length} Pos)`;
+            document.getElementById('summaryPengeluaranLabel').textContent = `Total Pengeluaran (${CATEGORIES.length} Pos)`;
+            document.getElementById('grandTotalPemasukan').textContent = formatRupiah(grandIn);
+            document.getElementById('grandTotalPengeluaran').textContent = formatRupiah(grandOut);
+            document.getElementById('grandTotalSaldo').textContent = formatRupiah(grandIn - grandOut);
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const isActive = cat.id === activeCategoryId;
+                const totals = getCategoryTotals(cat.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectCategory(cat.id);
+                btn.className = isActive
+                    ? 'text-left p-3.5 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-600 text-white shadow-md shadow-amber-600/20 border border-amber-500 transition-all cursor-pointer transform scale-[1.02]'
+                    : 'text-left p-3.5 rounded-2xl bg-white/90 hover:bg-amber-50 text-slate-700 border border-amber-100 hover:border-amber-300 shadow-xs transition-all cursor-pointer';
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-lg">${cat.icon}</span>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'}">12 Bln</span>
+                    </div>
+                    <div class="font-bold text-xs sm:text-sm truncate">${cat.name}</div>
+                    <div class="text-xs mt-1 font-semibold ${isActive ? 'text-amber-100' : 'text-slate-500'} truncate">${formatRupiah(totals.saldo)}</div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderMonthlyTable() {
+            const cat = CATEGORIES.find(c => c.id === activeCategoryId);
+            const rows = financeData[activeCategoryId] || [];
+            const totals = getCategoryTotals(activeCategoryId);
+
+            document.getElementById('activeCategoryTitle').textContent = `${cat.icon} ${cat.name}`;
+            document.getElementById('activeCategorySaldo').textContent = formatRupiah(totals.saldo);
+
+            const tbody = document.getElementById('monthlyTableBody');
+            tbody.innerHTML = '';
+            let runningSaldo = 0;
+
+            MONTHS.forEach((monthName, idx) => {
+                const row = rows[idx] || { pemasukan: 0, pengeluaran: 0 };
+                const masuk = Number(row.pemasukan) || 0;
+                const keluar = Number(row.pengeluaran) || 0;
+                runningSaldo += (masuk - keluar);
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-amber-50/50 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-700">${monthName}</td>
+                    <td class="py-3 px-4 text-right font-medium text-emerald-600">${formatRupiah(masuk)}</td>
+                    <td class="py-3 px-4 text-right font-medium text-rose-600">${formatRupiah(keluar)}</td>
+                    <td class="py-3 px-4 text-right font-bold ${runningSaldo >= 0 ? 'text-slate-800' : 'text-rose-600'}">${formatRupiah(runningSaldo)}</td>
+                    <td class="py-3 px-4 text-center no-print">
+                        <button type="button" onclick="editMonth(${idx})" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-900 bg-amber-100/70 hover:bg-amber-200/80 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">Edit</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('monthlyTableFoot').innerHTML = `
+                <tr>
+                    <td class="py-3.5 px-4 text-slate-800">TOTAL KESELURUHAN</td>
+                    <td class="py-3.5 px-4 text-right text-emerald-700">${formatRupiah(totals.pemasukan)}</td>
+                    <td class="py-3.5 px-4 text-right text-rose-700">${formatRupiah(totals.pengeluaran)}</td>
+                    <td class="py-3.5 px-4 text-right text-amber-900">${formatRupiah(totals.saldo)}</td>
+                    <td class="py-3.5 px-4 no-print"></td>
+                </tr>
+            `;
+        }
+
+        function populateFormSelects() {
+            const catSelect = document.getElementById('inputCategory');
+            catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+            catSelect.value = activeCategoryId;
+
+            const monthSelect = document.getElementById('inputMonth');
+            monthSelect.innerHTML = MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+            loadMonthIntoForm();
+        }
+
+        function selectCategory(catId) {
+            activeCategoryId = catId;
+            document.getElementById('inputCategory').value = catId;
+            loadMonthIntoForm();
+            renderCategoryTabs();
+            renderMonthlyTable();
+        }
+
+        function syncCategoryFromForm() {
+            activeCategoryId = document.getElementById('inputCategory').value;
+            loadMonthIntoForm();
+            renderCategoryTabs();
+            renderMonthlyTable();
+        }
+
+        function loadMonthIntoForm() {
+            const catId = document.getElementById('inputCategory').value;
+            const monthIdx = parseInt(document.getElementById('inputMonth').value, 10) || 0;
+            const row = (financeData[catId] && financeData[catId][monthIdx]) || { pemasukan: 0, pengeluaran: 0 };
+            document.getElementById('inputPemasukan').value = row.pemasukan;
+            document.getElementById('inputPengeluaran').value = row.pengeluaran;
+        }
+
+        function editMonth(monthIdx) {
+            document.getElementById('inputCategory').value = activeCategoryId;
+            document.getElementById('inputMonth').value = monthIdx;
+            loadMonthIntoForm();
+            document.getElementById('inputPemasukan').focus();
+            showToast(`Mengedit data bulan ${MONTHS[monthIdx]}`);
+        }
+
+        // Saat tombol Simpan diklik -> buka modal sandi terlebih dahulu
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            pendingAction = 'save';
+            openPasswordModal(
+                'Sandi Pengaman Simpan Data',
+                'Masukkan sandi untuk menyimpan perubahan ke Google Drive.',
+                'Simpan ke Drive',
+                'bg-amber-600 hover:bg-amber-700'
+            );
+        }
+
+        // Saat tombol Reset Data diklik -> buka modal sandi terlebih dahulu
+        function openResetModal() {
+            pendingAction = 'reset';
+            openPasswordModal(
+                'Reset Semua Data?',
+                'Tindakan ini mengosongkan seluruh data di Google Drive. Masukkan sandi untuk melanjutkan.',
+                'Ya, Reset Data',
+                'bg-rose-600 hover:bg-rose-700'
+            );
+        }
+
+        function openPasswordModal(title, desc, btnText, btnColorClass) {
+            document.getElementById('passwordModalTitle').textContent = title;
+            document.getElementById('passwordModalDesc').textContent = desc;
+            const confirmBtn = document.getElementById('passwordModalConfirmBtn');
+            confirmBtn.textContent = btnText;
+            confirmBtn.className = `px-4 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer ${btnColorClass}`;
+
+            const input = document.getElementById('modalPasswordInput');
+            input.value = '';
+
+            const modal = document.getElementById('passwordModal');
+            const content = document.getElementById('passwordModalContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closePasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            const content = document.getElementById('passwordModalContent');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            pendingAction = null;
+        }
+
+        async function submitPasswordModal(e) {
+            e.preventDefault();
+            const password = document.getElementById('modalPasswordInput').value;
+            const action = pendingAction;
+            closePasswordModal();
+
+            if (action === 'save') {
+                const catId = document.getElementById('inputCategory').value;
+                const monthIdx = parseInt(document.getElementById('inputMonth').value, 10);
+                const pemasukan = Math.max(0, parseInt(document.getElementById('inputPemasukan').value, 10) || 0);
+                const pengeluaran = Math.max(0, parseInt(document.getElementById('inputPengeluaran').value, 10) || 0);
+
+                // Buat salinan data baru untuk dikirim ke server
+                const nextData = JSON.parse(JSON.stringify(financeData));
+                if (!nextData[catId]) {
+                    nextData[catId] = MONTHS.map(() => ({ pemasukan: 0, pengeluaran: 0 }));
+                }
+                nextData[catId][monthIdx] = { pemasukan, pengeluaran };
+
+                activeCategoryId = catId;
+                const catName = CATEGORIES.find(c => c.id === catId).name;
+                await sendDataToDrive(
+                    nextData,
+                    password,
+                    `Data ${catName} (${MONTHS[monthIdx]}) berhasil disimpan ke Drive!`
+                );
+            } else if (action === 'reset') {
+                const emptyData = getDefaultData();
+                const ok = await sendDataToDrive(
+                    emptyData,
+                    password,
+                    'Semua data di Google Drive berhasil direset.'
+                );
+                if (ok) {
+                    loadMonthIntoForm();
+                }
+            }
+        }
+
+        function refreshUI() {
+            renderGrandTotals();
+            renderCategoryTabs();
+            renderMonthlyTable();
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 3000);
+        }
+
+        window.onload = function () {
+            populateFormSelects();
+            loadData();
+        };
+    </script>
+</body>
+</html>
